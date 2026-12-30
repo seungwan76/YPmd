@@ -1,0 +1,706 @@
+@import "tailwindcss";
+
+:root,
+html[data-theme="light"] {
+  --bg-app: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-sidebar: #f1f5f9;
+  --bg-hover: #e2e8f0;
+  --bg-active: #dbeafe;
+  --bg-toolbar: #ffffff;
+  --bg-input: #ffffff;
+  --border: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --danger: #dc2626;
+  --warn-bg: #fef3c7;
+  --warn-border: #f59e0b;
+  --warn-text: #92400e;
+  --code-bg: #f1f5f9;
+  --quote-bg: #f8fafc;
+  --table-head: #f1f5f9;
+  --table-alt: #f8fafc;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg-app: #0f172a;
+  --bg-panel: #111827;
+  --bg-sidebar: #0b1120;
+  --bg-hover: #1e293b;
+  --bg-active: #1e3a5f;
+  --bg-toolbar: #0f172a;
+  --bg-input: #1e293b;
+  --border: #334155;
+  --border-subtle: #1e293b;
+  --text-primary: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --danger: #f87171;
+  --warn-bg: rgba(245, 158, 11, 0.15);
+  --warn-border: #d97706;
+  --warn-text: #fcd34d;
+  --code-bg: #1e293b;
+  --quote-bg: #1e293b;
+  --table-head: #1e293b;
+  --table-alt: rgba(30, 41, 59, 0.45);
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-family: "Malgun Gothic", "Noto Sans KR", "Apple SD Gothic Neo", "Segoe UI", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Scrollbars harmonized with YPmbok_PC */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.72);
+}
+
+/* CodeMirror 6 wrapper */
+.cm-editor {
+  height: 100%;
+  font-size: 14px;
+  background: var(--bg-panel);
+  color: var(--text-primary);
+}
+.cm-editor.cm-focused {
+  outline: none;
+}
+.cm-scroller {
+  font-family: "Cascadia Code", "JetBrains Mono", "D2Coding", "Consolas", "Malgun Gothic", monospace;
+  line-height: 1.65;
+  padding: 12px 0;
+}
+.cm-content {
+  padding: 0 20px 120px 12px;
+}
+.cm-gutters {
+  background: var(--bg-panel) !important;
+  color: var(--text-muted) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+}
+.cm-activeLine {
+  background: rgba(59, 130, 246, 0.06) !important;
+}
+.cm-highlightSpace {
+  opacity: 0.55;
+}
+.cm-highlightTab {
+  opacity: 0.55;
+}
+
+/* Preview prose styling */
+.ypmd-preview {
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: var(--text-primary);
+  padding: 20px 28px 120px;
+  max-width: 880px;
+  margin: 0 auto;
+  user-select: text;
+}
+.ypmd-preview h1,
+.ypmd-preview h2,
+.ypmd-preview h3,
+.ypmd-preview h4,
+.ypmd-preview h5,
+.ypmd-preview h6 {
+  font-weight: 700;
+  line-height: 1.32;
+  margin: 1.4em 0 0.55em;
+  color: var(--text-primary);
+}
+.ypmd-preview h1 {
+  font-size: 1.85em;
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 0.24em;
+  margin-top: 0.2em;
+}
+.ypmd-preview h2 {
+  font-size: 1.42em;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.2em;
+}
+.ypmd-preview h3 { font-size: 1.18em; }
+.ypmd-preview h4 { font-size: 1.05em; }
+.ypmd-preview p { margin: 0.7em 0; }
+.ypmd-preview a {
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ypmd-preview a:hover { text-decoration: underline; }
+.ypmd-preview a.ypmd-doclink::before {
+  content: "";
+}
+.ypmd-preview blockquote {
+  margin: 0.9em 0;
+  padding: 0.5em 1em;
+  border-left: 3.5px solid var(--border);
+  background: var(--quote-bg);
+  color: var(--text-secondary);
+  border-radius: 0 4px 4px 0;
+}
+.ypmd-preview code {
+  font-family: "Cascadia Code", "JetBrains Mono", "D2Coding", "Consolas", monospace;
+  font-size: 0.89em;
+  background: var(--code-bg);
+  padding: 0.14em 0.36em;
+  border-radius: 4px;
+}
+.ypmd-preview pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+.ypmd-preview pre code {
+  background: transparent;
+  padding: 0;
+}
+.ypmd-preview table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  font-size: 0.94em;
+}
+.ypmd-preview th,
+.ypmd-preview td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  vertical-align: top;
+}
+.ypmd-preview th {
+  background: var(--table-head);
+  font-weight: 600;
+}
+.ypmd-preview tr:nth-child(even) td {
+  background: var(--table-alt);
+}
+.ypmd-preview img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+}
+.ypmd-preview hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5em 0;
+}
+.ypmd-preview ul,
+.ypmd-preview ol {
+  padding-left: 1.5em;
+  margin: 0.6em 0;
+}
+.ypmd-preview ul { list-style: disc; }
+.ypmd-preview ol { list-style: decimal; }
+.ypmd-preview li.task-list-item {
+  list-style: none;
+  margin-left: -1.1em;
+}
+.ypmd-preview li.task-list-item input[type="checkbox"] {
+  margin-right: 0.45em;
+}
+.ypmd-preview .ypmd-tag {
+  display: inline-block;
+  padding: 0.04em 0.44em;
+  border-radius: 999px;
+  font-size: 0.86em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  cursor: pointer;
+}
+.ypmd-preview .pdf-pagebreak {
+  position: relative;
+  border-top: 1.5px dashed var(--text-muted);
+  margin: 26px 0;
+  height: 0;
+}
+.ypmd-preview .pdf-pagebreak::after {
+  content: "쪽 나눔 (인쇄/PDF 새 페이지)";
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  font-size: 10.5px;
+  padding: 0 6px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+}
+.pagebreak-hide .ypmd-preview .pdf-pagebreak {
+  display: none;
+}
+
+/* Bidirectional selection sync highlights (Editor ↔ Preview) */
+.cm-ypmd-sync-line {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+.cm-ypmd-sync-highlight {
+  background-color: rgba(245, 158, 11, 0.36);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.45);
+}
+html[data-theme="dark"] .cm-ypmd-sync-line {
+  background-color: rgba(251, 191, 36, 0.10) !important;
+}
+html[data-theme="dark"] .cm-ypmd-sync-highlight {
+  background-color: rgba(251, 191, 36, 0.32);
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.55);
+}
+
+.ypmd-preview .ypmd-sync-block {
+  background-color: rgba(245, 158, 11, 0.10);
+  border-radius: 4px;
+  box-shadow: -3px 0 0 0 rgba(245, 158, 11, 0.72);
+  transition: background-color 120ms ease;
+}
+html[data-theme="dark"] .ypmd-preview .ypmd-sync-block {
+  background-color: rgba(251, 191, 36, 0.11);
+  box-shadow: -3px 0 0 0 rgba(251, 191, 36, 0.75);
+}
+
+/* CSS Custom Highlight API for non-destructive text span highlighting in preview */
+::highlight(ypmd-sync-editor) {
+  background-color: rgba(245, 158, 11, 0.40);
+  color: inherit;
+}
+html[data-theme="dark"] ::highlight(ypmd-sync-editor) {
+  background-color: rgba(251, 191, 36, 0.36);
+  color: #fffbeb;
+}
+
+/* Fallback mark if CSS Custom Highlight API is unavailable */
+.ypmd-preview mark.ypmd-sync-mark {
+  background-color: rgba(245, 158, 11, 0.38);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* Outline section highlight (when clicking a heading in 문서 구조) — Yellow theme */
+.cm-ypmd-outline-heading {
+  background-color: rgba(250, 204, 21, 0.30) !important;
+  box-shadow: inset 3px 0 0 0 rgba(202, 138, 4, 0.92);
+}
+.cm-ypmd-outline-section {
+  background-color: rgba(254, 240, 138, 0.24) !important;
+  box-shadow: inset 2px 0 0 0 rgba(202, 138, 4, 0.42);
+}
+html[data-theme="dark"] .cm-ypmd-outline-heading {
+  background-color: rgba(250, 204, 21, 0.22) !important;
+  box-shadow: inset 3px 0 0 0 rgba(250, 204, 21, 0.95);
+}
+html[data-theme="dark"] .cm-ypmd-outline-section {
+  background-color: rgba(250, 204, 21, 0.08) !important;
+  box-shadow: inset 2px 0 0 0 rgba(250, 204, 21, 0.45);
+}
+
+.ypmd-preview .ypmd-outline-heading-active {
+  background-color: rgba(250, 204, 21, 0.28);
+  border-radius: 4px;
+  box-shadow: -4px 0 0 0 rgba(202, 138, 4, 0.92);
+  padding-left: 8px;
+  margin-left: -8px;
+  transition: background-color 140ms ease;
+}
+.ypmd-preview .ypmd-outline-section-active {
+  background-color: rgba(254, 240, 138, 0.22);
+  box-shadow: -2px 0 0 0 rgba(202, 138, 4, 0.42);
+  padding-left: 8px;
+  margin-left: -8px;
+  transition: background-color 140ms ease;
+}
+html[data-theme="dark"] .ypmd-preview .ypmd-outline-heading-active {
+  background-color: rgba(250, 204, 21, 0.22);
+  box-shadow: -4px 0 0 0 rgba(250, 204, 21, 0.95);
+}
+html[data-theme="dark"] .ypmd-preview .ypmd-outline-section-active {
+  background-color: rgba(250, 204, 21, 0.08);
+  box-shadow: -2px 0 0 0 rgba(250, 204, 21, 0.45);
+}
+.ypmd-outline-item-active {
+  background-color: rgba(250, 204, 21, 0.28);
+  color: #854d0e;
+  box-shadow: inset 3px 0 0 0 rgba(202, 138, 4, 0.92);
+}
+html[data-theme="dark"] .ypmd-outline-item-active {
+  background-color: rgba(250, 204, 21, 0.20);
+  color: #fde047;
+  box-shadow: inset 3px 0 0 0 rgba(250, 204, 21, 0.95);
+}
+
+/* Mermaid diagrams */
+.ypmd-mermaid-wrap {
+  margin: 1.1em 0;
+  padding: 14px;
+  text-align: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap {
+  background-color: #18181b;
+  background-image: radial-gradient(rgba(161, 161, 170, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-color: #2e2e36;
+  border-radius: 10px;
+  padding: 20px 16px;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .node:not(.venn-area) rect,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .node:not(.venn-area) circle,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .node:not(.venn-area) ellipse,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .node:not(.venn-area) polygon,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .node:not(.venn-area) path {
+  fill: #23234b !important;
+  stroke: #7c83e8 !important;
+  stroke-width: 1.6px !important;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .nodeLabel,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .node .label,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .node text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .label text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .label span,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .label p,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .label div,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg foreignObject span,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg foreignObject div,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg foreignObject p {
+  color: #f4f4f5 !important;
+  fill: #f4f4f5 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .cluster rect {
+  fill: #141427 !important;
+  stroke: #7c83e8 !important;
+  stroke-width: 1.5px !important;
+  rx: 10px;
+  ry: 10px;
+}
+/* Connectors & arrows (flowchart + classDiagram + ER + state) */
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .edgePath .path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .flowchart-link,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg path.relation,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .relation,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg line.divider {
+  stroke: #e4e4e7 !important;
+  stroke-width: 1.5px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .marker,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg marker path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg marker polygon,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .arrowheadPath,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg #arrowhead path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg #filled-head path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg #crosshead path {
+  fill: #e4e4e7 !important;
+  stroke: #e4e4e7 !important;
+}
+/* Class diagram hollow triangle/diamond markers stay crisp */
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .extension,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .aggregation {
+  fill: #18181b !important;
+  stroke: #e4e4e7 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .edgeLabel,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .edgeLabel rect,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .labelBkg {
+  background-color: #27272a !important;
+  fill: #27272a !important;
+  stroke: #71717a !important;
+  color: #f4f4f5 !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .edgeLabel span,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .edgeLabel p,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .edgeLabel text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .edgeTerminals text {
+  color: #f4f4f5 !important;
+  fill: #f4f4f5 !important;
+  opacity: 1 !important;
+}
+/* Base crisp light text for dark canvas (pastel badges are protected by enhanceDarkMermaidSvg) */
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .sectionTitle,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .cluster-label text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .cluster-label span,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .titleText,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .radarTitle,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .legend text {
+  fill: #f4f4f5 !important;
+  color: #f4f4f5 !important;
+}
+/* Sequence diagram actors, loop box, loop label, messages */
+html[data-theme="dark"] .ypmd-mermaid-wrap svg rect.actor,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .actor-box {
+  fill: #23234b !important;
+  stroke: #c084fc !important;
+  stroke-width: 1.6px !important;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg g:nth-of-type(2n) > rect.actor {
+  stroke: #5eead4 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg text.actor,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg text.actor > tspan,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .actor-man text {
+  fill: #f4f4f5 !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .actor-line {
+  stroke: #d4d4d8 !important;
+  stroke-width: 1.4px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .messageLine0,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .messageLine1 {
+  stroke: #e4e4e7 !important;
+  stroke-width: 1.5px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .messageText,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .loopText,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .loopText > tspan,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .labelText,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .labelText > tspan {
+  fill: #f4f4f5 !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .loopLine {
+  stroke: #818cf8 !important;
+  stroke-width: 1.4px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .labelBox {
+  fill: #2a224d !important;
+  stroke: #818cf8 !important;
+  stroke-width: 1.4px !important;
+}
+/* Sequence diagram note box stays crisp dark text on warm yellow */
+html[data-theme="dark"] .ypmd-mermaid-wrap svg rect.note {
+  fill: #fef08a !important;
+  stroke: #eab308 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg text.noteText,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg text.noteText > tspan {
+  fill: #1e293b !important;
+  stroke: none !important;
+}
+/* Venn diagram (venn-beta) — vibrant translucent circles on dark canvas */
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-circle > path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-circle > path.node {
+  fill-opacity: 0.16 !important;
+  stroke-width: 2.2px !important;
+  stroke-opacity: 0.95 !important;
+  filter: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-0 > path {
+  fill: #fb923c !important;
+  stroke: #fb923c !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-0 text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-0 tspan {
+  fill: #fdba74 !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-1 > path {
+  fill: #c084fc !important;
+  stroke: #c084fc !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-1 text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-1 tspan {
+  fill: #d8b4fe !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-2 > path {
+  fill: #5eead4 !important;
+  stroke: #5eead4 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-2 text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-2 tspan {
+  fill: #99f6e4 !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-3 > path {
+  fill: #38bdf8 !important;
+  stroke: #38bdf8 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-3 text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-3 tspan {
+  fill: #7dd3fc !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-4 > path {
+  fill: #f472b6 !important;
+  stroke: #f472b6 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-4 text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-4 tspan {
+  fill: #f9a8d4 !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-5 > path {
+  fill: #facc15 !important;
+  stroke: #facc15 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-5 text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-5 tspan {
+  fill: #fde047 !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-6 > path {
+  fill: #4ade80 !important;
+  stroke: #4ade80 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-6 text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-6 tspan {
+  fill: #86efac !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-7 > path {
+  fill: #818cf8 !important;
+  stroke: #818cf8 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-7 text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-area.venn-set-7 tspan {
+  fill: #a5b4fc !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-title,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-title text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-title tspan,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-text-node,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-text-node text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .venn-text-node tspan {
+  fill: #f4f4f5 !important;
+  color: #f4f4f5 !important;
+  stroke: none !important;
+}
+/* TreeView diagram (treeView-beta) — crisp indigo lines & clear folder hierarchy */
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .treeView-node-line {
+  stroke: #818cf8 !important;
+  stroke-width: 1.6px !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .treeView-node-label {
+  fill: #f4f4f5 !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .treeView-node-label.treeView-node-dir {
+  fill: #93c5fd !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .treeView-node-icon {
+  color: #93c5fd !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .treeView-node-description {
+  fill: #86efac !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .treeView-highlight-bg {
+  fill: rgba(250, 204, 21, 0.18) !important;
+  stroke: #facc15 !important;
+}
+/* XYChart diagram (xychart-beta) — deep indigo/jewel bars with crisp light labels */
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot .bar-plot-0 rect {
+  fill: #312e81 !important;
+  stroke: #818cf8 !important;
+  stroke-width: 1.4px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot .bar-plot-1 rect {
+  fill: #4c1d95 !important;
+  stroke: #c084fc !important;
+  stroke-width: 1.4px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot .bar-plot-2 rect {
+  fill: #134e4a !important;
+  stroke: #5eead4 !important;
+  stroke-width: 1.4px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot .bar-plot-3 rect {
+  fill: #0c4a6e !important;
+  stroke: #38bdf8 !important;
+  stroke-width: 1.4px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot .bar-plot-4 rect {
+  fill: #7c2d12 !important;
+  stroke: #fb923c !important;
+  stroke-width: 1.4px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot [class^="bar-plot-"] text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot [class^="bar-plot-"] tspan {
+  fill: #f4f4f5 !important;
+  stroke: none !important;
+  font-weight: 600;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot .line-plot-0 path {
+  stroke: #5eead4 !important;
+  stroke-width: 2.5px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot .line-plot-1 path {
+  stroke: #c084fc !important;
+  stroke-width: 2.5px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .plot .line-plot-2 path {
+  stroke: #fb923c !important;
+  stroke-width: 2.5px !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .chart-title text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .left-axis text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .bottom-axis text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .top-axis text,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .legend .label text {
+  fill: #f4f4f5 !important;
+  stroke: none !important;
+}
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .axisl-line path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .axis-line path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .left-axis .ticks path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .bottom-axis .ticks path,
+html[data-theme="dark"] .ypmd-mermaid-wrap svg .top-axis .ticks path {
+  stroke: #d4d4d8 !important;
+}
+.ypmd-mermaid-wrap svg {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+.ypmd-mermaid-error {
+  text-align: left;
+  font-size: 12px;
+  color: var(--danger);
+  margin-bottom: 6px;
+}
+.ypmd-mermaid-src {
+  text-align: left;
+  margin: 0;
+  font-size: 12px;
+}

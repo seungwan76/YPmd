@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/*
+!target/release/
+target/release/*
+!target/release/ypmd.exe
+src-tauri/target/
+src-tauri/gen/
+/release/
+*.log
+YPmd_Profile/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,44 @@
+{
+  "name": "ypmd-pc",
+  "private": true,
+  "version": "0.1.0",
+  "description": "YPmd — Personal Markdown Editor (Rust/Tauri v2 refactoring of ezmdnote, designed for YPmbok_PC integration)",
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "build:exe": "npm run build && cargo build --release --manifest-path src-tauri/Cargo.toml --features custom-protocol",
+    "test:rust": "cargo test -p ypmd_core",
+    "test:all": "npm run lint && cargo test --workspace",
+    "lint": "tsc --noEmit",
+    "tauri": "tauri",
+    "clean": "node -e \"import('node:fs').then(fs => ['dist', 'target'].forEach(d => fs.rmSync(d, { recursive: true, force: true })))\""
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.8.0",
+    "@codemirror/lang-markdown": "^6.3.2",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/language-data": "^6.5.1",
+    "@codemirror/search": "^6.5.10",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@codemirror/view": "^6.36.5",
+    "@lezer/highlight": "^1.2.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tauri-apps/api": "^2.5.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "mermaid": "^13.0.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^7.0.2"
+  }
+}
