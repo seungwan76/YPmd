@@ -112,6 +112,59 @@ html[data-theme="dark"] {
 .cm-activeLine {
   background: rgba(59, 130, 246, 0.06) !important;
 }
+/* Light theme: Oxford note pale yellow paper background for editor only (softened ~10%) */
+html[data-theme="light"] .cm-editor {
+  background: #fefae6;
+  color: #111827;
+}
+html[data-theme="light"] .cm-gutters {
+  background: #f9f4d8 !important;
+  color: #6b6453 !important;
+  border-right: 1px solid #ebe2bf !important;
+}
+html[data-theme="light"] .cm-activeLine {
+  background: rgba(180, 130, 20, 0.08) !important;
+}
+html[data-theme="light"] .cm-activeLineGutter {
+  background: rgba(180, 130, 20, 0.13) !important;
+  color: #3f3a2e !important;
+}
+html[data-theme="light"] .cm-content {
+  caret-color: #111827;
+}
+html[data-theme="light"] .cm-selectionBackground,
+html[data-theme="light"] .cm-editor.cm-focused .cm-selectionBackground {
+  background: rgba(37, 99, 235, 0.20) !important;
+}
+html[data-theme="light"] .cm-selectionMatch {
+  background: rgba(217, 119, 6, 0.20) !important;
+}
+html[data-theme="light"] .cm-highlightSpace,
+html[data-theme="light"] .cm-highlightTab {
+  opacity: 0.45;
+  color: #78716c;
+}
+/* Dark theme: editor background matching user-selected obsidian (#070708) */
+html[data-theme="dark"] .cm-editor {
+  background-color: #070708 !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] .cm-gutters {
+  background-color: #0d0d10 !important;
+  color: #71717a !important;
+  border-right: 1px solid #1f1f24 !important;
+}
+html[data-theme="dark"] .cm-activeLine {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+html[data-theme="dark"] .cm-activeLineGutter {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #d4d4d8 !important;
+}
+html[data-theme="dark"] .cm-selectionBackground,
+html[data-theme="dark"] .cm-editor.cm-focused .cm-selectionBackground {
+  background-color: rgba(59, 130, 246, 0.34) !important;
+}
 .cm-highlightSpace {
   opacity: 0.55;
 }
@@ -266,12 +319,12 @@ html[data-theme="dark"] {
 
 /* Bidirectional selection sync highlights (Editor ↔ Preview) */
 .cm-ypmd-sync-line {
-  background-color: rgba(245, 158, 11, 0.12) !important;
+  background-color: rgba(217, 119, 6, 0.14) !important;
 }
 .cm-ypmd-sync-highlight {
-  background-color: rgba(245, 158, 11, 0.36);
+  background-color: rgba(245, 158, 11, 0.40);
   border-radius: 3px;
-  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.45);
+  box-shadow: 0 0 0 1px rgba(180, 83, 9, 0.50);
 }
 html[data-theme="dark"] .cm-ypmd-sync-line {
   background-color: rgba(251, 191, 36, 0.10) !important;
@@ -312,12 +365,12 @@ html[data-theme="dark"] ::highlight(ypmd-sync-editor) {
 
 /* Outline section highlight (when clicking a heading in 문서 구조) — Yellow theme */
 .cm-ypmd-outline-heading {
-  background-color: rgba(250, 204, 21, 0.30) !important;
-  box-shadow: inset 3px 0 0 0 rgba(202, 138, 4, 0.92);
+  background-color: rgba(234, 179, 8, 0.34) !important;
+  box-shadow: inset 3px 0 0 0 rgba(161, 98, 7, 0.92);
 }
 .cm-ypmd-outline-section {
-  background-color: rgba(254, 240, 138, 0.24) !important;
-  box-shadow: inset 2px 0 0 0 rgba(202, 138, 4, 0.42);
+  background-color: rgba(250, 204, 21, 0.20) !important;
+  box-shadow: inset 2px 0 0 0 rgba(180, 110, 4, 0.52);
 }
 html[data-theme="dark"] .cm-ypmd-outline-heading {
   background-color: rgba(250, 204, 21, 0.22) !important;
